@@ -1,0 +1,65 @@
+{
+  "name": "@onepunya/canvas-card",
+  "version": "1.0.0",
+  "description": "Production-ready Skia canvas cards for Node.js and WhatsApp bots (Baileys). Themes, masks, GIF, presets, batch render.",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./core": {
+      "types": "./types/index.d.ts",
+      "import": "./src/core/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "types",
+    "scripts/check-canvas.mjs",
+    "scripts/vendor-canvas.mjs",
+    "README.md",
+    "LICENSE",
+    "docs"
+  ],
+  "scripts": {
+    "test": "node --test test/**/*.test.js",
+    "example": "node examples/all-cards.js",
+    "pack:check": "npm pack --dry-run",
+    "vendor:canvas": "node scripts/vendor-canvas.mjs",
+    "postinstall": "node scripts/check-canvas.mjs || true",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "canvas",
+    "skia",
+    "napi-rs",
+    "whatsapp",
+    "baileys",
+    "profile-card",
+    "welcome-card",
+    "level-up",
+    "rank-card",
+    "gif",
+    "card-generator"
+  ],
+  "author": "onepunya",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/onepunya/canvas-card.git"
+  },
+  "bugs": {
+    "url": "https://github.com/onepunya/canvas-card/issues"
+  },
+  "homepage": "https://github.com/onepunya/canvas-card#readme"
+}
